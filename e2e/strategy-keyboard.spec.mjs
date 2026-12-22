@@ -23,7 +23,9 @@ for (const { name, view, width, height } of [
 
     if (view === 'desktop') {
       const shortcuts = directory.getByRole('navigation', { name: '攻略カテゴリ' });
-      for (const link of await shortcuts.getByRole('link').all()) {
+      const links = shortcuts.getByRole('link');
+      await expect(links).toHaveCount(4);
+      for (const link of await links.all()) {
         await page.keyboard.press('Tab');
         await expect(link).toBeFocused();
       }
