@@ -1,0 +1,44 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import StageCard from '../../components/stages/StageCard.astro';
+import { stages } from '../../data/stages';
+const description =
+  '狂乱の森からマグナ礼拝堂まで、各ステージの特徴と敵の群れを切り抜けるコツを紹介します。';
+---
+
+<Layout title="ステージ攻略一覧 | VS GUIDE" description={description} currentPath="/stages/">
+  <section class="relative isolate py-6 md:pt-12 md:pb-8 md:mb-10">
+    <div class="hidden md:block hero-glass-band absolute inset-0 -z-10"></div>
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between text-[10px] md:text-xs font-mono text-slate-500 mb-1 md:mb-2">
+        <span class="flex items-center gap-1.5 tracking-widest">
+          <span class="md:hidden w-1.5 h-1.5 rounded-full bg-slate-900"></span>STAGE GUIDE &
+          STRATEGY
+        </span>
+        <span class="md:hidden bg-slate-200/60 px-2 py-0.5 rounded-sm text-slate-600">
+          {stages.length} STAGES
+        </span>
+      </div>
+      <h1 class="text-2xl md:text-4xl lg:text-5xl font-extrabold tracking-tight text-slate-950 mb-1 md:mb-3">
+        ステージ攻略一覧
+      </h1>
+      <p class="text-xs md:text-sm text-slate-600 max-w-2xl leading-relaxed">{description}</p>
+    </div>
+  </section>
+  <section class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pb-10 md:pb-16">
+    <div class="flex items-center gap-2 max-md:border-t md:border-b border-slate-200/50 pt-2 md:pt-0 md:pb-4 mb-3 md:mb-6">
+      <span class="text-[10px] md:text-xs font-mono text-slate-500">
+        <span class="hidden md:inline">SECTION </span>01
+      </span>
+      <h2 class="text-xs md:text-xl font-bold tracking-tight text-slate-950">本編・通常ステージ</h2>
+      <span class="ml-auto text-xs font-mono text-slate-500 hidden md:block">
+        {stages.length} STAGES
+      </span>
+    </div>
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+      {stages.map((stage, index) => (
+        <StageCard stage={stage} number={index + 1} />
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,50 @@
+---
+import type { Stage } from '../../data/stages';
+interface Props {
+  stage: Stage;
+  number: number;
+}
+const { stage, number } = Astro.props;
+const icons: Record<string, string> = {
+  'mad-forest': 'M10 3 4 11h3l-5 7h16l-5-7h3z M10 18v4 M16 5l5 7h-3l4 6h-2',
+  'inlaid-library': 'M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14',
+  'dairy-plant':
+    'M2 5h20l-3 9H5z M4 21h16 M9 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M19 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+  'gallo-tower': 'M4 3h3v3h3V3h4v3h3V3h3v6l-3 2 2 10H5l2-10-3-2z M12 13v3',
+  'cappella-magna': 'M12 2v6 M9 4h6 M4 21V13l8-5 8 5v8z M10 21v-5a2 2 0 0 1 4 0v5',
+};
+---
+
+<article
+  id={stage.id}
+  class="glass-panel rounded-xl md:rounded-2xl overflow-hidden flex flex-col scroll-mt-20"
+>
+  <div class="bg-slate-900 flex items-center justify-between px-4 md:px-6 py-2 md:py-3 text-white text-[10px] md:text-xs font-mono font-semibold tracking-wider">
+    <span>STAGE {String(number).padStart(2, '0')}</span>
+    <svg
+      aria-hidden="true"
+      class="size-5 text-blue-200"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.7"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d={icons[stage.id]} />
+    </svg>
+  </div>
+  <div class="p-4 md:p-5 flex flex-col flex-1 text-[13px] md:text-sm leading-relaxed text-slate-600">
+    <div class="flex flex-wrap items-baseline gap-x-2 mb-2">
+      <h3 class="text-base md:text-lg font-bold text-slate-950">{stage.name}</h3>
+      <span lang="en" class="text-xs text-slate-500">
+        {stage.nameEn}
+      </span>
+    </div>
+    <p class="flex-1">{stage.feature}</p>
+    <div class="border-t border-slate-200/60 mt-3 pt-3">
+      <h4 class="font-bold text-blue-700 text-xs mb-1">攻略の要点</h4>
+      <p class="text-slate-800">{stage.tip}</p>
+    </div>
+  </div>
+</article>

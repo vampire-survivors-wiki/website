@@ -1,6 +1,7 @@
 ---
+import { stages } from '../data/stages';
 interface Props {
-  currentPath: '/' | '/characters/';
+  currentPath: '/' | '/characters/' | '/stages/';
 }
 
 const { currentPath } = Astro.props;
@@ -69,22 +70,28 @@ const { currentPath } = Astro.props;
         </span>
       </a>
 
+      <a
+        href="/stages/"
+        aria-current={currentPath === '/stages/' ? 'page' : undefined}
+        class:list={[
+          'flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-bold transition-colors',
+          currentPath === '/stages/'
+            ? 'bg-slate-950 text-white shadow-xs'
+            : 'text-slate-700 hover:bg-slate-100',
+        ]}
+      >
+        <span>ステージ攻略</span>
+        <span class="text-[9px] font-mono px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 font-normal">
+          {stages.length} STAGES
+        </span>
+      </a>
+
       <!-- 未実装セクション群（ステータスバッジ明記） -->
       <div class="pt-3 pb-1">
         <span class="text-[10px] font-mono text-slate-400 tracking-wider block px-3 mb-1">
           PREPARING SECTIONS
         </span>
       </div>
-
-      <a
-        href="/#strategy-mobile"
-        class="flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium text-slate-500 hover:bg-slate-100/70"
-      >
-        <span>ステージ・ボス攻略</span>
-        <span class="text-[9px] font-mono px-2 py-0.5 rounded-sm bg-slate-100 text-slate-400">
-          PREPARING
-        </span>
-      </a>
 
       <a
         href="/#gold-mobile"

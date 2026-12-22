@@ -1,16 +1,16 @@
 ---
 interface Props {
-  currentPath: '/' | '/characters/';
+  currentPath: '/' | '/characters/' | '/stages/';
 }
 
 const { currentPath } = Astro.props;
 
 const navItems = [
   { label: 'ホーム', href: '/', id: 'home' },
-  { label: '攻略', href: '#strategy', id: 'strategy' },
+  { label: 'ステージ攻略', href: '/stages/', id: 'strategy' },
   { label: 'キャラクター', href: '/characters/', id: 'characters' },
-  { label: '金策', href: '#gold', id: 'gold' },
-  { label: 'アップデート', href: '#updates', id: 'updates' },
+  { label: '金策', href: '/#gold', id: 'gold' },
+  { label: 'アップデート', href: '/#updates', id: 'updates' },
   { label: 'note', href: 'https://note.com/neo_magical', target: '_blank', id: 'note' },
   {
     label: 'YouTube',
@@ -36,12 +36,11 @@ const navItems = [
     <!-- Center Navigation (PC: md以上で表示) -->
     <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
       {navItems.map((item) => {
-        const isActive =
-          (item.href === '/' && currentPath === '/') ||
-          (item.href === '/characters/' && currentPath === '/characters/');
+        const isActive = item.href === currentPath;
         return (
           <a
             href={item.href}
+            aria-current={isActive ? 'page' : undefined}
             target={item.target}
             class:list={[
               'relative py-5 transition-colors hover:text-slate-950',
